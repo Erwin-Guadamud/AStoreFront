@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { eliminarDelCarrito, actualizarCantidad, vaciarCarrito } from '../../redux/carritoSlice';
+import { eliminarDelCarrito, actualizarCantidad } from '../../redux/carritoSlice';
 import axios from 'axios';
 import BotonWhatsApp from '../../Componentes/BotonWhatsApp';
 import PayPalCheckout from '../../Componentes/PayPalCheckout';

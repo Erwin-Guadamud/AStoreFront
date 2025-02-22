@@ -45,13 +45,13 @@ function HomePage() {
           )
         );
 
-        alert(`Producto \"${producto.nombre}\" agregado al carrito.`);
+        alert(`Producto "${producto.nombre}" agregado al carrito.`);
       } catch (error) {
         console.error('Error al agregar al carrito:', error);
         alert('Hubo un problema al agregar el producto al carrito.');
       }
     } else {
-      alert(`El producto \"${producto.nombre}\" está agotado.`);
+      alert(`El producto "${producto.nombre}" está agotado.`);
     }
   };
 
