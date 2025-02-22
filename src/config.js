@@ -1,5 +1,5 @@
 const config = {
-    backendUrl: 'http://localhost:5000/api'
+    backendUrl: 'https://a-store-back-c5ty8xbax-edwin-guadamuns-projects.vercel.app/api'
   };
   
   export default config;
