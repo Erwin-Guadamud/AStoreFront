@@ -1,0 +1,92 @@
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import config from '../../config';
+function MiPerfil() {
+  const [perfil, setPerfil] = useState({ nombre: '', email: '', password: '' });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPerfil = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${config.backendUrl}/auth/perfil`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setPerfil(response.data);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error al obtener perfil:', error);
+        setLoading(false);
+      }
+    };
+
+    fetchPerfil();
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setPerfil((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const token = localStorage.getItem('token');
+      await axios.put(
+        'http://localhost:5000/api/auth/perfil',
+        { nombre: perfil.nombre, password: perfil.password },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      alert('Perfil actualizado con éxito');
+    } catch (error) {
+      console.error('Error al actualizar perfil:', error);
+      alert('Error al actualizar perfil');
+    }
+  };
+
+  if (loading) {
+    return <p>Cargando perfil...</p>;
+  }
+
+  return (
+    <div className="container mt-5">
+      <h2>Mi Perfil</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label">Nombre:</label>
+          <input
+            type="text"
+            className="form-control"
+            name="nombre"
+            value={perfil.nombre}
+            onChange={handleChange}
+          />
+        </div>
+        <div className="mb-3">
+          <label className="form-label">Email:</label>
+          <input
+            type="email"
+            className="form-control"
+            value={perfil.email}
+            disabled
+          />
+        </div>
+        <div className="mb-3">
+          <label className="form-label">Contraseña:</label>
+          <input
+            type="password"
+            className="form-control"
+            name="password"
+            value={perfil.password}
+            onChange={handleChange}
+          />
+        </div>
+        <button type="submit" className="btn btn-primary">
+          Guardar Cambios
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default MiPerfil;
