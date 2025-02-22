@@ -24,6 +24,9 @@
   "overrides": {
     "react-facebook-login": {
       "react": "^18.3.1"
+    },
+    "react-google-login": {
+      "react": "^18.3.1"
     }
   },
   "scripts": {
