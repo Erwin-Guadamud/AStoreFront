@@ -22,7 +22,9 @@
     "web-vitals": "^4.2.4"
   },
   "overrides": {
-    "react-facebook-login/react": "^18.3.1"
+    "react-facebook-login": {
+      "react": "^18.3.1"
+    }
   },
   "scripts": {
     "start": "react-scripts start",
