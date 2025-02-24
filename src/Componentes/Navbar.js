@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AuthContext } from '../context/AuthContext';
@@ -8,26 +8,32 @@ function Navbar() {
   const cantidadProductos = carrito.reduce((total, item) => total + item.cantidad, 0);
 
   const { user, logout } = useContext(AuthContext);
+  
+  // Estado para el colapso del navbar
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleNavbar = () => {
+    setIsOpen(!isOpen);
+  };
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
-      {/* Mostrar Ashley Boutique para clientes */}
       {(!user || user.rol !== 'Administrador') && (
         <Link className="navbar-brand" to="/">
           <img src="/logo.png" alt="Ashley Boutique" style={{ height: '60px' }} />
-        </Link>      )}
+        </Link>
+      )}
       <button
         className="navbar-toggler"
         type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav"
         aria-controls="navbarNav"
-        aria-expanded="false"
+        aria-expanded={isOpen ? 'true' : 'false'}
         aria-label="Toggle navigation"
+        onClick={toggleNavbar}
       >
         <span className="navbar-toggler-icon"></span>
       </button>
-      <div className="collapse navbar-collapse" id="navbarNav">
+      <div className={`collapse navbar-collapse ${isOpen ? 'show' : ''}`} id="navbarNav">
         <ul className="navbar-nav ms-auto">
           {!user ? (
             <>
