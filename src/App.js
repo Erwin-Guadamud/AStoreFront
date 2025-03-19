@@ -4,7 +4,7 @@ import Navbar from './Componentes/Navbar';
 import WhatsappButton from './Componentes/WhatsappButton'; // Importa el componente del botón
 import ProtectedRoute from './Componentes/ProtectedRoute';
 import { AuthContext } from './context/AuthContext';
-
+import GoogleCallback from './paginas/clientes/GoogleCallback';
 // Páginas Clientes
 import HomePage from './paginas/clientes/HomePage';
 import ListaProductos from './paginas/clientes/ListaProductos';
@@ -114,7 +114,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-  
+        <Route path="/auth/google-callback" element={<GoogleCallback />} />
       </Routes>
       {/* Mostrar el botón de WhatsApp en todas las páginas de cliente */}
       {user?.rol !== 'Administrador' && <WhatsappButton />}
