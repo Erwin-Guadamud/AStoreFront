@@ -33,7 +33,7 @@ function Login() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = `${config.backendUrl}/auth/google`;
+    window.location.href = `${config.backendUrl}/auth/google/`;
   };
 
   return (

@@ -1,26 +1,35 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 
 export const AuthContext = createContext(); // Crea el contexto
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null); // Usuario autenticado
+  // Inicializa user desde localStorage si existe
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
 
+  // Efecto para verificar el token al cargar la aplicación
   useEffect(() => {
-    const token = localStorage.getItem('token'); // Recupera el token almacenado
-    if (token) {
-      // Simula un usuario autenticado (ajusta según tu backend)
-      setUser({ email: 'erwin20@gmail.com', rol: 'Administrador' });
+    const token = localStorage.getItem('token');
+    const savedUser = localStorage.getItem('user');
+    
+    if (token && !user && savedUser) {
+      setUser(JSON.parse(savedUser));
     }
+  }, [user]);
+
+  // Memoriza la función login para que no cambie en cada renderizado
+  const login = useCallback((userData) => {
+    setUser(userData);
   }, []);
 
-  const login = (userData) => {
-    setUser(userData); // Establece el usuario autenticado
-  };
-
-  const logout = () => {
-    localStorage.removeItem('token'); // Elimina el token
-    setUser(null); // Limpia el estado del usuario
-  };
+  // Memoriza la función logout para que no cambie en cada renderizado
+  const logout = useCallback(() => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, login, logout }}>

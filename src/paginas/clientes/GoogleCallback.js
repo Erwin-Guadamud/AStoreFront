@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from 'react';
+import React, { useEffect, useContext, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 
@@ -7,13 +7,12 @@ function GoogleCallback() {
   const location = useLocation();
   const { login } = useContext(AuthContext);
 
-  useEffect(() => {
-    // Obtener el token de la URL
+  // Usar useCallback para procesar el token solo una vez
+  const processToken = useCallback(() => {
     const params = new URLSearchParams(location.search);
     const token = params.get('token');
     
     if (token) {
-      // Extraer información del token (JWT)
       try {
         // Decodificar la parte payload del JWT (sin verificación)
         const base64Url = token.split('.')[1];
@@ -28,8 +27,7 @@ function GoogleCallback() {
         
         // Guardar datos del usuario en localStorage
         const userData = { 
-          email: payload.email, 
-          rol: payload.role 
+          rol: payload.rol 
         };
         
         localStorage.setItem('token', token);
@@ -39,7 +37,7 @@ function GoogleCallback() {
         login(userData);
         
         // Redirigir según el rol
-        if (payload.role === 'Administrador') {
+        if (payload.rol === 'Administrador') {
           navigate('/admin');
         } else {
           navigate('/');
@@ -52,7 +50,12 @@ function GoogleCallback() {
       // Si no hay token, redirigir al login
       navigate('/login');
     }
-  }, [location, navigate, login]);
+  }, [location.search, navigate, login]);
+
+  useEffect(() => {
+    // Ejecutar la función solo una vez al montar el componente
+    processToken();
+  }, [processToken]); // La función memoizada como dependencia
 
   return (
     <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
