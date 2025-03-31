@@ -114,7 +114,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/auth/google-callback" element={<GoogleCallback />} />
+        <Route path="auth/google-callback" element={<GoogleCallback />} />
       </Routes>
       {/* Mostrar el botón de WhatsApp en todas las páginas de cliente */}
       {user?.rol !== 'Administrador' && <WhatsappButton />}
