@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
-    window.location.href = `${API_URL}/api/auth/google/logout`;
+    window.location.href = `${API_URL}/auth/google/logout`;
 
   }, []);
 
