@@ -1,7 +1,7 @@
 import React, { createContext, useState, useEffect, useCallback } from 'react';
 import config from "../config";
 export const AuthContext = createContext(); // Crea el contexto
-const API_URL = config.API_URL; // O process.env.REACT_APP_API_URL
+const API_URL = config.backendUrl; // O process.env.REACT_APP_API_URL
 
 export const AuthProvider = ({ children }) => {
   // Inicializa user desde localStorage si existe
