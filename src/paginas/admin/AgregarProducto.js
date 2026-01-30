@@ -33,7 +33,12 @@ function AgregarProducto() {
     data.append('stock', formData.stock); // Agregar el stock
 
     try {
-      const response = await axios.post(`${config.backendUrl}/productos`, data);
+      const token = localStorage.getItem('token');
+      const response = await axios.post(`${config.backendUrl}/productos`, data, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
       console.log('Producto creado:', response.data);
       alert('Producto agregado exitosamente');
       setFormData({
