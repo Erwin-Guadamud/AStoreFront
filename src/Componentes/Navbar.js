@@ -17,10 +17,10 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <nav className="navbar navbar-expand-lg navbar-light px-4 py-2" style={{ backgroundColor: '#e8ddd8', boxShadow: '0 2px 10px rgba(0,0,0,0.15)', borderBottom: '2px solid #d4c4b0' }}>
       {(!user || user.rol !== 'Administrador') && (
         <Link className="navbar-brand" to="/">
-          <img src="/logo.png" alt="Ashley Boutique" style={{ height: '60px' }} />
+          <img src="/logo.png" alt="Ashley Boutique" style={{ height: '70px' }} />
         </Link>
       )}
       <button
@@ -63,10 +63,13 @@ function Navbar() {
               {user.rol === 'Administrador' ? (
                 <>
                   <li className="nav-item">
+                    <Link className="nav-link" to="/admin">Panel Admin</Link>
+                  </li>
+                  <li className="nav-item">
                     <Link className="nav-link" to="/perfil">Mi Perfil</Link>
                   </li>
                   <li className="nav-item">
-                    <button className="nav-link btn btn-link text-white" onClick={logout}>
+                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={logout}>
                       Cerrar sesión
                     </button>
                   </li>
@@ -97,7 +100,7 @@ function Navbar() {
                     <Link className="nav-link" to="/perfil">Mi Perfil</Link>
                   </li>
                   <li className="nav-item">
-                    <button className="nav-link btn btn-link text-white" onClick={logout}>
+                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={logout}>
                       Cerrar sesión
                     </button>
                   </li>

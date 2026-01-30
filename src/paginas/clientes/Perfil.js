@@ -4,6 +4,7 @@ import config from '../../config';
 function MiPerfil() {
   const [perfil, setPerfil] = useState({ nombre: '', email: '', password: '' });
   const [loading, setLoading] = useState(true);
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   useEffect(() => {
     const fetchPerfil = async () => {
@@ -73,13 +74,22 @@ function MiPerfil() {
         </div>
         <div className="mb-3">
           <label className="form-label">Contraseña:</label>
-          <input
-            type="password"
-            className="form-control"
-            name="password"
-            value={perfil.password}
-            onChange={handleChange}
-          />
+          <div className="input-group">
+            <input
+              type={mostrarPassword ? "text" : "password"}
+              className="form-control"
+              name="password"
+              value={perfil.password}
+              onChange={handleChange}
+            />
+            <button
+              type="button"
+              className="btn btn-outline-secondary"
+              onClick={() => setMostrarPassword(!mostrarPassword)}
+            >
+              {mostrarPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
         </div>
         <button type="submit" className="btn btn-primary">
           Guardar Cambios

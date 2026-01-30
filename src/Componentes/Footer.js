@@ -12,7 +12,7 @@ function Footer() {
               <i className="fas fa-map-marker-alt me-2"></i> Manta, Ecuador
             </p>
             <p>
-              <i className="fas fa-phone-alt me-2"></i> 0992154138
+              <i className="fas fa-phone-alt me-2"></i> 0997202800
             </p>
             <p>
               <i className="fas fa-envelope me-2"></i> ashley_boutique1@gmail.com

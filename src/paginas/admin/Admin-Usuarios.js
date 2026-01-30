@@ -54,14 +54,28 @@ function GestionUsuariosAll() {
 
   return (
     <div className="container mt-5">
-      <h2 className="mb-4 text-center">Gestión de Usuarios</h2>
+      <div className="mb-4">
+        <h2 className="text-center mb-2" style={{ fontWeight: '700', color: '#4a4a4a' }}>
+          <i className="fas fa-users me-2" style={{ color: '#f8b4c0' }}></i>
+          Gestión de Usuarios
+        </h2>
+        <p className="text-center text-muted">Administra usuarios y permisos del sistema</p>
+      </div>
 
       {/* Botón para ir a la página de agregar usuarios */}
       <button
-        className="btn btn-success mb-3"
+        className="btn mb-4 shadow-sm"
+        style={{ 
+          background: 'linear-gradient(135deg, #f8d4d8 0%, #f8b4c0 100%)', 
+          color: 'white',
+          border: 'none',
+          borderRadius: '10px',
+          padding: '12px 30px',
+          fontWeight: '600'
+        }}
         onClick={() => (window.location.href = '/admin/agregar-usuario')}
       >
-        Agregar Usuario
+        <i className="fas fa-user-plus me-2"></i>Agregar Usuario
       </button>
 
       {mostrarFormulario ? (
@@ -70,39 +84,50 @@ function GestionUsuariosAll() {
           onCerrar={handleCerrarFormulario}
         />
       ) : (
-        <table className="table table-striped">
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Email</th>
-              <th>Rol</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usuarios.map((usuario) => (
-              <tr key={usuario.id}>
-                <td>{usuario.nombre}</td>
-                <td>{usuario.email}</td>
-                <td>{usuario.rol}</td>
-                <td>
-                  <button
-                    className="btn btn-primary me-2"
-                    onClick={() => handleEditarUsuario(usuario)}
-                  >
-                    Editar
-                  </button>
-                  <button
-                    className="btn btn-danger"
-                    onClick={() => handleEliminarUsuario(usuario.id)}
-                  >
-                    Eliminar
-                  </button>
-                </td>
+        <div className="table-responsive">
+          <table className="table table-hover" style={{ borderRadius: '10px', overflow: 'hidden', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+            <thead style={{ background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)', color: '#2c3e50' }}>
+              <tr>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Nombre</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Email</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Rol</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Acciones</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {usuarios.map((usuario) => (
+                <tr key={usuario.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <i className="fas fa-user-circle me-2" style={{ color: '#667eea' }}></i>
+                    {usuario.nombre}
+                  </td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle', color: '#6c757d' }}>{usuario.email}</td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <span className={`badge ${usuario.rol === 'Administrador' ? 'bg-warning' : 'bg-info'}`} style={{ padding: '6px 15px', borderRadius: '20px' }}>
+                      {usuario.rol}
+                    </span>
+                  </td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <button
+                      className="btn btn-sm me-2 shadow-sm"
+                      style={{ background: '#667eea', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 15px' }}
+                      onClick={() => handleEditarUsuario(usuario)}
+                    >
+                      <i className="fas fa-edit me-1"></i>Editar
+                    </button>
+                    <button
+                      className="btn btn-sm shadow-sm"
+                      style={{ background: '#f56565', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 15px' }}
+                      onClick={() => handleEliminarUsuario(usuario.id)}
+                    >
+                      <i className="fas fa-trash me-1"></i>Eliminar
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

@@ -1,14 +1,20 @@
 import React, { useEffect, useContext, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import axios from 'axios';
 import { AuthContext } from '../../context/AuthContext';
+import { cargarCarrito } from '../../redux/carritoSlice';
+import config from '../../config';
 
 function GoogleCallback() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useContext(AuthContext);
+  const dispatch = useDispatch();
+  const carritoLocal = useSelector((state) => state.carrito);
 
   // Usar useCallback para procesar el token solo una vez
-  const processToken = useCallback(() => {
+  const processToken = useCallback(async () => {
     const params = new URLSearchParams(location.search);
     const token = params.get('token');
     
@@ -33,6 +39,29 @@ function GoogleCallback() {
         localStorage.setItem('token', token);
         localStorage.setItem('user', JSON.stringify(userData));
         
+        // Sincronizar carrito
+        try {
+          // Si hay productos en el carrito local, sincronizarlos con el backend
+          if (carritoLocal && carritoLocal.length > 0) {
+            await axios.post(
+              `${config.backendUrl}/carrito/sincronizar`,
+              { productos: carritoLocal },
+              { headers: { Authorization: `Bearer ${token}` } }
+            );
+          }
+          
+          // Obtener el carrito del usuario desde el backend
+          const carritoResponse = await axios.get(`${config.backendUrl}/carrito`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          
+          if (carritoResponse.data && carritoResponse.data.length > 0) {
+            dispatch(cargarCarrito(carritoResponse.data));
+          }
+        } catch (error) {
+          console.error('Error al sincronizar carrito:', error);
+        }
+        
         // Actualizar el contexto
         login(userData);
         
@@ -50,7 +79,7 @@ function GoogleCallback() {
       // Si no hay token, redirigir al login
       navigate('/login');
     }
-  }, [location.search, navigate, login]);
+  }, [location.search, navigate, login, dispatch, carritoLocal]);
 
   useEffect(() => {
     // Ejecutar la función solo una vez al montar el componente

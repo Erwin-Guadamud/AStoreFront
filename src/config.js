@@ -1,6 +1,5 @@
 const config = {
-    backendUrl: 'https://a-store-back.vercel.app/api'
-   // backendUrl: 'http://localhost:5000/api'
+    backendUrl: process.env.REACT_APP_BACKEND_URL || 'https://a-store-back.vercel.app/api'
   };
   
   export default config;

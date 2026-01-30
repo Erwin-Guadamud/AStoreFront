@@ -1,7 +1,9 @@
 import React, { useState, useContext } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthContext } from '../../context/AuthContext';
+import { cargarCarrito } from '../../redux/carritoSlice';
 import '../../estilos/Login.css';
 import Footer from '../../Componentes/Footer';
 import config from '../../config';
@@ -11,6 +13,32 @@ function Login() {
   const [password, setPassword] = useState('');
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const carritoLocal = useSelector((state) => state.carrito);
+
+  const sincronizarCarrito = async (token) => {
+    try {
+      // Si hay productos en el carrito local, sincronizarlos con el backend
+      if (carritoLocal && carritoLocal.length > 0) {
+        await axios.post(
+          `${config.backendUrl}/carrito/sincronizar`,
+          { productos: carritoLocal },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+      }
+      
+      // Obtener el carrito del usuario desde el backend
+      const carritoResponse = await axios.get(`${config.backendUrl}/carrito`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      
+      if (carritoResponse.data && carritoResponse.data.length > 0) {
+        dispatch(cargarCarrito(carritoResponse.data));
+      }
+    } catch (error) {
+      console.error('Error al sincronizar carrito:', error);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,8 +47,13 @@ function Login() {
       const userData = { email: response.data.email, rol: response.data.rol };
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(userData));
+      
+      // Sincronizar carrito antes de navegar
+      await sincronizarCarrito(response.data.token);
+      
       login(userData); // Actualiza el contexto
       alert(`Inicio de sesión exitoso como ${response.data.rol}`);
+      
       if (response.data.rol === 'Administrador') {
         navigate('/admin');
       } else {

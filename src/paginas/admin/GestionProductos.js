@@ -43,14 +43,28 @@ function GestionProductos() {
 
   return (
     <div className="container mt-5">
-      <h2 className="mb-4 text-center">Gestión de Productos</h2>
+      <div className="mb-4">
+        <h2 className="text-center mb-2" style={{ fontWeight: '700', color: '#4a4a4a' }}>
+          <i className="fas fa-box-open me-2" style={{ color: '#d4a5a5' }}></i>
+          Gestión de Productos
+        </h2>
+        <p className="text-center text-muted">Administra tu catálogo de productos</p>
+      </div>
 
       {/* Botón para ir a la página de agregar productos */}
       <button
-        className="btn btn-success mb-3"
+        className="btn mb-4 shadow-sm"
+        style={{ 
+          background: 'linear-gradient(135deg, #d4a5a5 0%, #c9a1a1 100%)', 
+          color: 'white',
+          border: 'none',
+          borderRadius: '10px',
+          padding: '12px 30px',
+          fontWeight: '600'
+        }}
         onClick={() => (window.location.href = '/admin/agregar-producto')}
       >
-        Agregar Producto
+        <i className="fas fa-plus me-2"></i>Agregar Producto
       </button>
 
       {mostrarFormulario ? (
@@ -59,41 +73,53 @@ function GestionProductos() {
           onCerrar={handleCerrarFormulario}
         />
       ) : (
-        <table className="table table-striped">
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Precio</th>
-              <th>Categoría</th>
-              <th>Stock</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {productos.map((producto) => (
-              <tr key={producto.id}>
-                <td>{producto.nombre}</td>
-                <td>${producto.precio}</td>
-                <td>{producto.categoria}</td>
-                <td>{producto.stock}</td>
-                <td>
-                  <button
-                    className="btn btn-primary me-2"
-                    onClick={() => handleEditarProducto(producto)}
-                  >
-                    Editar
-                  </button>
-                  <button
-                    className="btn btn-danger"
-                    onClick={() => handleEliminarProducto(producto.id)}
-                  >
-                    Eliminar
-                  </button>
-                </td>
+        <div className="table-responsive">
+          <table className="table table-hover" style={{ borderRadius: '10px', overflow: 'hidden', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
+            <thead style={{ background: 'linear-gradient(135deg, #faf9f6 0%, #f5e6e8 100%)', color: '#4a4a4a' }}>
+              <tr>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Nombre</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Precio</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Categoría</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Stock</th>
+                <th style={{ padding: '15px', fontWeight: '600' }}>Acciones</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {productos.map((producto) => (
+                <tr key={producto.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>{producto.nombre}</td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle', fontWeight: '600', color: '#667eea' }}>${producto.precio}</td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <span className="badge" style={{ background: '#f0f4ff', color: '#667eea', padding: '6px 12px', borderRadius: '20px' }}>
+                      {producto.categoria}
+                    </span>
+                  </td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <span className={`badge ${producto.stock > 10 ? 'bg-success' : producto.stock > 0 ? 'bg-warning' : 'bg-danger'}`}>
+                      {producto.stock}
+                    </span>
+                  </td>
+                  <td style={{ padding: '15px', verticalAlign: 'middle' }}>
+                    <button
+                      className="btn btn-sm me-2 shadow-sm"
+                      style={{ background: '#667eea', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 15px' }}
+                      onClick={() => handleEditarProducto(producto)}
+                    >
+                      <i className="fas fa-edit me-1"></i>Editar
+                    </button>
+                    <button
+                      className="btn btn-sm shadow-sm"
+                      style={{ background: '#f56565', color: 'white', border: 'none', borderRadius: '8px', padding: '8px 15px' }}
+                      onClick={() => handleEliminarProducto(producto.id)}
+                    >
+                      <i className="fas fa-trash me-1"></i>Eliminar
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
