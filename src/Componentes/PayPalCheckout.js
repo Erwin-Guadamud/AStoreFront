@@ -3,6 +3,8 @@ import { useDispatch } from 'react-redux';
 import { vaciarCarrito } from '../redux/carritoSlice';
 import axios from 'axios';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import { toast } from 'react-toastify';
+import config from '../config';
 
 function PayPalCheckout({ total, productos }) {
   const dispatch = useDispatch();
@@ -11,7 +13,7 @@ function PayPalCheckout({ total, productos }) {
   // Función para manejar el éxito del pago
   const handlePagoExitoso = async () => {
     if (!productos || productos.length === 0 || total <= 0) {
-      alert('No hay productos en el carrito o el total es inválido.');
+      toast.error('No hay productos en el carrito o el total es inválido.');
       return;
     }
   
@@ -20,28 +22,28 @@ function PayPalCheckout({ total, productos }) {
       const token = localStorage.getItem('token');
   
       if (!token) {
-        alert('No se encontró un token de autorización. Por favor, inicie sesión.');
+        toast.error('No se encontró un token de autorización. Por favor, inicie sesión.');
         setLoading(false);
         return;
       }
   
       const response = await axios.post(
-        'http://localhost:5000/api/pedidos/comprar',
+        `${config.backendUrl}/pedidos`,
         { productos },
         { headers: { Authorization: `Bearer ${token}` } }
       );
   
       if (response.status === 201) {
-        alert(response.data.message || 'Compra realizada con éxito.');
+        toast.success(response.data.message || 'Compra realizada con éxito.');
         dispatch(vaciarCarrito());
       } else {
-        alert('Error inesperado en el registro de la compra.');
+        toast.error('Error inesperado en el registro de la compra.');
       }
     } catch (error) {
       if (error.response?.status === 400) {
-        alert(error.response.data.message || 'Stock insuficiente para completar la compra.');
+        toast.error(error.response.data.message || 'Stock insuficiente para completar la compra.');
       } else {
-        alert('Hubo un problema al registrar la compra.');
+        toast.error('Hubo un problema al registrar la compra.');
       }
     } finally {
       setLoading(false);
@@ -74,7 +76,7 @@ function PayPalCheckout({ total, productos }) {
           }}
           onError={(err) => {
             console.error('Error en el pago:', err);
-            alert('Hubo un problema al procesar el pago.');
+            toast.error('Hubo un problema al procesar el pago.');
           }}
         />
       </div>

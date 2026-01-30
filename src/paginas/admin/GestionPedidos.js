@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../../config';
 function GestionPedidos() {
   const [pedidos, setPedidos] = useState([]);
@@ -14,7 +15,7 @@ function GestionPedidos() {
         setPedidos(response.data);
       } catch (error) {
         console.error('Error al obtener pedidos:', error);
-        alert('Hubo un problema al cargar los pedidos.');
+        toast.error('Hubo un problema al cargar los pedidos.');
       }
     };
 
@@ -29,7 +30,7 @@ function GestionPedidos() {
         { estado },
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      alert('Estado actualizado con éxito');
+      toast.success('Estado actualizado con éxito');
       setPedidos(pedidos.map((pedido) => (pedido.id === id ? { ...pedido, estado } : pedido)));
     } catch (error) {
       console.error('Error al actualizar estado:', error);
@@ -42,11 +43,11 @@ function GestionPedidos() {
       await axios.delete(`${config.backendUrl}/pedidos/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      alert('Pedido eliminado con éxito');
+      toast.success('Pedido eliminado con éxito');
       setPedidos(pedidos.filter((pedido) => pedido.id !== id));
     } catch (error) {
       console.error('Error al eliminar pedido:', error);
-      alert('No se pudo eliminar el pedido.');
+      toast.error('No se pudo eliminar el pedido.');
     }
   };
 

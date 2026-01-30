@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../../config';
 function MiPerfil() {
   const [perfil, setPerfil] = useState({ nombre: '', email: '', password: '' });
@@ -38,10 +39,10 @@ function MiPerfil() {
         { nombre: perfil.nombre, password: perfil.password },
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      alert('Perfil actualizado con éxito');
+      toast.success('Perfil actualizado con éxito');
     } catch (error) {
       console.error('Error al actualizar perfil:', error);
-      alert('Error al actualizar perfil');
+      toast.error('Error al actualizar perfil');
     }
   };
 

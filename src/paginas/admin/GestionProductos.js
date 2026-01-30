@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../../config';
 function GestionProductos() {
   const [productos, setProductos] = useState([]);
@@ -27,11 +28,11 @@ function GestionProductos() {
   const handleEliminarProducto = async (id) => {
     try {
       await axios.delete(`${config.backendUrl}/productos/${id}`);
-      alert('Producto eliminado con éxito.');
+      toast.success('Producto eliminado con éxito.');
       fetchProductos(); // Actualiza la lista
     } catch (error) {
       console.error('Error al eliminar producto:', error);
-      alert('Hubo un problema al eliminar el producto.');
+      toast.error('Hubo un problema al eliminar el producto.');
     }
   };
 
@@ -136,18 +137,24 @@ function FormularioEdicion({ producto, onCerrar }) {
     e.preventDefault();
 
     try {
-      await axios.put(`http://localhost:5000/api/productos/${producto.id}`, {
+      const token = localStorage.getItem('token');
+      await axios.put(`${config.backendUrl}/productos/${producto.id}`, {
         nombre,
         descripcion,
         precio,
         categoria,
         stock,
+      }, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
       });
-      alert('Producto actualizado con éxito.');
+      toast.success('Producto actualizado con éxito.');
       onCerrar(); // Cerrar formulario
     } catch (error) {
       console.error('Error al actualizar producto:', error);
-      alert('Hubo un problema al actualizar el producto.');
+      toast.error('Hubo un problema al actualizar el producto.');
     }
   };
 

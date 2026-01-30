@@ -1,5 +1,7 @@
 import React, { useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import Navbar from './Componentes/Navbar';
 import WhatsappButton from './Componentes/WhatsappButton'; // Importa el componente del botón
 import ProtectedRoute from './Componentes/ProtectedRoute';
@@ -13,6 +15,7 @@ import Login from './paginas/clientes/Login';
 import MisPedidos from './paginas/clientes/MisPedidos';
 import Carrito from './paginas/clientes/Carrito';
 import Perfil from './paginas/clientes/Perfil'; // Nueva página de perfil
+// import RecuperarPassword from './paginas/clientes/RecuperarPassword'; // Página de recuperación de contraseña
 
 // Páginas Administrador
 import AdminPanel from './paginas/admin/AdminPanel';
@@ -34,6 +37,7 @@ function App() {
         <Route path="/categoria/:categoria" element={<HomePage />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        {/* <Route path="/recuperar" element={<RecuperarPassword />} /> */}
 
         {/* Rutas Protegidas */}
         <Route
@@ -116,6 +120,19 @@ function App() {
         />
         <Route path="auth/google-callback" element={<GoogleCallback />} />
       </Routes>
+      {/* Contenedor de notificaciones toast */}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+      />
       {/* Mostrar el botón de WhatsApp en todas las páginas de cliente */}
       {user?.rol !== 'Administrador' && <WhatsappButton />}
     </Router>

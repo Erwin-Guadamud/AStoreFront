@@ -2,6 +2,7 @@ import React, { useState, useContext } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { toast } from 'react-toastify';
 import { AuthContext } from '../../context/AuthContext';
 import { cargarCarrito } from '../../redux/carritoSlice';
 import '../../estilos/Login.css';
@@ -11,6 +12,7 @@ import config from '../../config';
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [mostrarPassword, setMostrarPassword] = useState(false);
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -52,7 +54,7 @@ function Login() {
       await sincronizarCarrito(response.data.token);
       
       login(userData); // Actualiza el contexto
-      alert(`Inicio de sesión exitoso como ${response.data.rol}`);
+      toast.success(`Inicio de sesión exitoso como ${response.data.rol}`);
       
       if (response.data.rol === 'Administrador') {
         navigate('/admin');
@@ -61,7 +63,7 @@ function Login() {
       }
     } catch (error) {
       console.error('Error al iniciar sesión:', error.response?.data || error.message);
-      alert('Credenciales inválidas');
+      toast.error('Credenciales inválidas');
     }
   };
 
@@ -87,20 +89,51 @@ function Login() {
           </div>
           <div className="form-group">
             <label>Contraseña <span>*</span></label>
-            <input
-              type="password"
-              className="form-control"
-              placeholder="Ingresa tu contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={mostrarPassword ? "text" : "password"}
+                className="form-control"
+                placeholder="Ingresa tu contraseña"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                style={{ paddingRight: '45px' }}
+              />
+              <button
+                type="button"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: '#666',
+                  fontSize: '18px',
+                  padding: '5px'
+                }}
+                aria-label={mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              >
+                <i className={mostrarPassword ? "fas fa-eye-slash" : "fas fa-eye"}></i>
+              </button>
+            </div>
           </div>
           <div className="form-group options">
             <label>
               <input type="checkbox" /> Recordar
             </label>
-            <a href="#recuperar">¿Perdiste tu contraseña?</a>
+            <a 
+              href="https://wa.me/593997202800?text=Hola%2C%20necesito%20recuperar%20mi%20contraseña.%20Mi%20correo%20es%3A%20" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                toast.info('Contacta al administrador por WhatsApp para recuperar tu contraseña');
+              }}
+            >
+              ¿Perdiste tu contraseña?
+            </a>
           </div>
           <button type="submit" className="btn btn-primary w-100">Iniciar Sesión</button>
         </form>

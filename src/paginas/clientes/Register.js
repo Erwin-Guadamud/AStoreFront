@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom'; // Importa el hook useNavigate
+import { toast } from 'react-toastify';
 import '../../estilos/Register.css';
 import Footer from '../../Componentes/Footer'; // Importa el footer
 import config from '../../config'; // Importa la configuración
@@ -8,6 +9,8 @@ import config from '../../config'; // Importa la configuración
 function Register() {
   const [formData, setFormData] = useState({ nombre: '', email: '', password: '', repeatPassword: '', rol: 'Cliente' });
   const [errors, setErrors] = useState({ email: '', password: '' });
+  const [mostrarPassword, setMostrarPassword] = useState(false);
+  const [mostrarRepeatPassword, setMostrarRepeatPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -22,11 +25,11 @@ function Register() {
     }
     try {
       await axios.post(`${config.backendUrl}/auth/register`, formData);
-      alert('Usuario registrado con éxito');
+      toast.success('Usuario registrado con éxito');
       navigate('/login');
     } catch (error) {
       console.error('Error al registrar:', error.response?.data || error.message);
-      alert('Error al registrar usuario');
+      toast.error('Error al registrar usuario');
     }
   };
 
@@ -82,25 +85,69 @@ function Register() {
           </div>
           <div className="form-group">
             <label>Contraseña <span>*</span></label>
-            <input
-              type="password"
-              className="form-control"
-              placeholder="Ingresa tu contraseña"
-              name="password"
-              onInput={handleInputChange}
-              required
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={mostrarPassword ? "text" : "password"}
+                className="form-control"
+                placeholder="Ingresa tu contraseña"
+                name="password"
+                onInput={handleInputChange}
+                required
+                style={{ paddingRight: '45px' }}
+              />
+              <button
+                type="button"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: '#666',
+                  fontSize: '18px',
+                  padding: '5px'
+                }}
+                aria-label={mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              >
+                <i className={mostrarPassword ? "fas fa-eye-slash" : "fas fa-eye"}></i>
+              </button>
+            </div>
           </div>
           <div className="form-group">
             <label>Repetir Contraseña <span>*</span></label>
-            <input
-              type="password"
-              className="form-control"
-              placeholder="Repite tu contraseña"
-              name="repeatPassword"
-              onInput={handleInputChange}
-              required
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={mostrarRepeatPassword ? "text" : "password"}
+                className="form-control"
+                placeholder="Repite tu contraseña"
+                name="repeatPassword"
+                onInput={handleInputChange}
+                required
+                style={{ paddingRight: '45px' }}
+              />
+              <button
+                type="button"
+                onClick={() => setMostrarRepeatPassword(!mostrarRepeatPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: '#666',
+                  fontSize: '18px',
+                  padding: '5px'
+                }}
+                aria-label={mostrarRepeatPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              >
+                <i className={mostrarRepeatPassword ? "fas fa-eye-slash" : "fas fa-eye"}></i>
+              </button>
+            </div>
             {errors.password && <p className="text-danger">{errors.password}</p>}
           </div>
           <button type="submit" className="btn btn-primary w-100">Registrarse</button>

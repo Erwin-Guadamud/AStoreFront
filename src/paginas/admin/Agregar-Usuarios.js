@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../../config'; // Importa la configuración
 
 function AgregarUsuario() {
@@ -49,7 +50,7 @@ function AgregarUsuario() {
         }
       });
       console.log('Usuario creado:', response.data);
-      alert('Usuario agregado exitosamente');
+      toast.success('Usuario agregado exitosamente');
       setFormData({
         nombre: '',
         email: '',
@@ -60,7 +61,7 @@ function AgregarUsuario() {
       setErrors({ email: '', password: '' });
     } catch (error) {
       console.error('Error al agregar usuario:', error);
-      alert('Error al agregar usuario');
+      toast.error('Error al agregar usuario');
     }
   };
 

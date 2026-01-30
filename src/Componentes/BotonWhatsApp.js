@@ -2,6 +2,7 @@ import React from 'react';
 import { useDispatch } from 'react-redux';
 import { vaciarCarrito } from '../redux/carritoSlice';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../config';
 
 function BotonWhatsApp({ productos }) {
@@ -34,7 +35,7 @@ function BotonWhatsApp({ productos }) {
       const token = localStorage.getItem('token');
       
       if (!token) {
-        alert('Debes iniciar sesión para realizar un pedido.');
+        toast.error('Debes iniciar sesión para realizar un pedido.');
         return;
       }
 
@@ -51,16 +52,16 @@ function BotonWhatsApp({ productos }) {
       // Abrir WhatsApp en una nueva ventana
       window.open(urlWhatsApp, '_blank');
 
-      alert('¡Pedido registrado con éxito! Ahora confirma tu compra por WhatsApp.');
+      toast.success('¡Pedido registrado con éxito! Ahora confirma tu compra por WhatsApp.');
     } catch (error) {
       console.error('Error al registrar el pedido:', error);
       
       if (error.response?.status === 401) {
-        alert('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
+        toast.error('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
       } else if (error.response?.data?.errores) {
-        alert(`Error: ${error.response.data.errores.join('\n')}`);
+        toast.error(`Error: ${error.response.data.errores.join(', ')}`);
       } else {
-        alert('Hubo un error al registrar el pedido. Intenta nuevamente.');
+        toast.error('Hubo un error al registrar el pedido. Intenta nuevamente.');
       }
     }
   };

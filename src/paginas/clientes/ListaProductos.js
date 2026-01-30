@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useDispatch } from 'react-redux';
 import { agregarAlCarrito } from '../../redux/carritoSlice';
 import { useSearchParams, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import Footer from '../../Componentes/Footer';
 import config from '../../config';
 function ListaProductos() {
@@ -48,13 +49,13 @@ function ListaProductos() {
           })
         );
 
-        alert(`Producto "${producto.nombre}" agregado al carrito.`);
+        toast.success(`Producto "${producto.nombre}" agregado al carrito.`);
       } catch (error) {
         console.error('Error al agregar al carrito:', error);
-        alert('Hubo un problema al agregar el producto al carrito.');
+        toast.error('Hubo un problema al agregar el producto al carrito.');
       }
     } else {
-      alert(`El producto "${producto.nombre}" está agotado.`);
+      toast.warning(`El producto "${producto.nombre}" está agotado.`);
     }
   };
 

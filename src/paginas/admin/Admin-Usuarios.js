@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 import config from '../../config';
 
 function GestionUsuariosAll() {
@@ -38,11 +39,11 @@ function GestionUsuariosAll() {
           Authorization: `Bearer ${token}` // Agrega el token a los encabezados
         }
       });
-      alert('Usuario eliminado con éxito.');
+      toast.success('Usuario eliminado con éxito.');
       fetchUsuarios(); // Actualiza la lista
     } catch (error) {
       console.error('Error al eliminar usuario:', error);
-      alert('Hubo un problema al eliminar el usuario.');
+      toast.error('Hubo un problema al eliminar el usuario.');
     }
   };
 
@@ -143,7 +144,7 @@ function FormularioEdicion({ usuario, onCerrar }) {
 
     try {
       const token = localStorage.getItem('token'); // Obtén el token desde localStorage
-      await axios.put(`${config.backendUrl}/api/usuarios/${usuario.id}`, {
+      await axios.put(`${config.backendUrl}/admin/usuarios/${usuario.id}`, {
         nombre,
         email,
         rol,
@@ -152,11 +153,11 @@ function FormularioEdicion({ usuario, onCerrar }) {
           Authorization: `Bearer ${token}` // Agrega el token a los encabezados
         }
       });
-      alert('Usuario actualizado con éxito.');
+      toast.success('Usuario actualizado con éxito.');
       onCerrar(); // Cerrar formulario
     } catch (error) {
       console.error('Error al actualizar usuario:', error);
-      alert('Hubo un problema al actualizar el usuario.');
+      toast.error('Hubo un problema al actualizar el usuario.');
     }
   };
 

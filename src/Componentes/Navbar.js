@@ -16,8 +16,12 @@ function Navbar() {
     setIsOpen(!isOpen);
   };
 
+  const closeNavbar = () => {
+    setIsOpen(false);
+  };
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-light px-4 py-2" style={{ backgroundColor: '#e8ddd8', boxShadow: '0 2px 10px rgba(0,0,0,0.15)', borderBottom: '2px solid #d4c4b0' }}>
+    <nav className="navbar navbar-expand-lg navbar-light px-3 px-md-4 py-2" style={{ backgroundColor: '#e8ddd8', boxShadow: '0 2px 10px rgba(0,0,0,0.15)', borderBottom: '2px solid #d4c4b0' }}>
       {(!user || user.rol !== 'Administrador') && (
         <Link className="navbar-brand" to="/">
           <img src="/logo.png" alt="Ashley Boutique" style={{ height: '70px' }} />
@@ -38,16 +42,16 @@ function Navbar() {
           {!user ? (
             <>
               <li className="nav-item">
-                <Link className="nav-link" to="/">Inicio</Link>
+                <Link className="nav-link" to="/" onClick={closeNavbar}>Inicio</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/productos">Tienda</Link>
+                <Link className="nav-link" to="/productos" onClick={closeNavbar}>Tienda</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/login">Iniciar sesión/Registrarse</Link>
+                <Link className="nav-link" to="/login" onClick={closeNavbar}>Iniciar sesión/Registrarse</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link position-relative" to="/carrito">
+                <Link className="nav-link position-relative" to="/carrito" onClick={closeNavbar}>
                   <i className="fas fa-shopping-cart"></i>
                   <span
                     className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
@@ -63,13 +67,13 @@ function Navbar() {
               {user.rol === 'Administrador' ? (
                 <>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/admin">Panel Admin</Link>
+                    <Link className="nav-link" to="/admin" onClick={closeNavbar}>Panel Admin</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/perfil">Mi Perfil</Link>
+                    <Link className="nav-link" to="/perfil" onClick={closeNavbar}>Mi Perfil</Link>
                   </li>
                   <li className="nav-item">
-                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={logout}>
+                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={() => { logout(); closeNavbar(); }}>
                       Cerrar sesión
                     </button>
                   </li>
@@ -77,16 +81,16 @@ function Navbar() {
               ) : (
                 <>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/">Inicio</Link>
+                    <Link className="nav-link" to="/" onClick={closeNavbar}>Inicio</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/productos">Tienda</Link>
+                    <Link className="nav-link" to="/productos" onClick={closeNavbar}>Tienda</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/mis-pedidos">Mis Pedidos</Link>
+                    <Link className="nav-link" to="/mis-pedidos" onClick={closeNavbar}>Mis Pedidos</Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link position-relative" to="/carrito">
+                    <Link className="nav-link position-relative" to="/carrito" onClick={closeNavbar}>
                       <i className="fas fa-shopping-cart"></i>
                       <span
                         className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
@@ -97,10 +101,10 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/perfil">Mi Perfil</Link>
+                    <Link className="nav-link" to="/perfil" onClick={closeNavbar}>Mi Perfil</Link>
                   </li>
                   <li className="nav-item">
-                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={logout}>
+                    <button className="nav-link btn btn-link" style={{ color: '#4a4a4a' }} onClick={() => { logout(); closeNavbar(); }}>
                       Cerrar sesión
                     </button>
                   </li>
